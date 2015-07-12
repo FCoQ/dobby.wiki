@@ -52,6 +52,10 @@ dobby.send("channeledit", {cid: dobby.cid, channel_codec_quality: 3}, function(e
 });
 ```
 
+## exports.init(dobby)
+
+Sometimes plugins need to initialize behavior, like repeatedly getting the clientlist every 5 seconds for the duration of the program. `dobby` will contain some helper functions to allow you to do this, like `exports.onMessage`.
+
 ## exports.config(cfg)
 
 Sometimes plugins need a secret key, like a database password or API key. These should be stored in the config.toml and provided as part of the plugin, like so:
@@ -89,6 +93,14 @@ This function will call `cb(err, is_admin)` where `is_admin` is a boolean descri
 
 This function will get the client's name and call `cb(err, name)` when it has finished.
 
+#### Client.get_cid(cb)
+
+This function will get the channel ID the client is in and call `cb(err, cid)` when it has finished.
+
+#### Client.get_clid(cb)
+
+This function will get the client ID and call `cb(err, clid)` when it has finished.
+
 #### Client.get_uid(cb)
 
 This function will get the client's UID and call `cb(err, uid)` when it has finished.
@@ -100,3 +112,15 @@ This function will get the client's IP address and call `cb(err, ip)` when it ha
 #### Client.private_message(msg, cb)
 
 This function will send a private message to the user and call `cb(err)` when it has finished.
+
+#### Client.is_admin(cb)
+
+This function will determine if this user is an administrator and call `cb(err, is_admin)` when it has finished.
+
+#### Client.disable_updates()
+
+Many of the above functions automatically update client information. If you're going to be calling many of them, running Client.update() and then Client.disable_updates() will speed up the process.
+
+#### Client.update(cb)
+
+This will update the client's information and call `cb(err)` when it has finished.
