@@ -1,6 +1,6 @@
 # Plugins API
 
-Making a plugin for dobby is easy. Simply create a new file in the `plugins/` directory. If our plugin is named `cuck`, name your plugin `cuck.js`. In the `config.toml` under the plugins section, you must enable it with `cuck = true` in order for it to be used by dobby.
+Making a plugin for dobby is easy. Simply create a new file in the `plugins/` directory. If your plugin is named `cuck`, name your plugin `cuck.js`. In the `config.toml` under the plugins section, you must enable it with `cuck = true` in order for it to be used by dobby.
 
 Your plugin may **optionally** provide any of the following exports:
 
