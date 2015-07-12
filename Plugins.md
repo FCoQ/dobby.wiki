@@ -81,10 +81,6 @@ exports.config = function(cfg) {
 
 This is an object which allows you to interact with, and receive information for, a Client in teamspeak. By the time you obtain one of these objects, it is possible that a client has disconnected, so do not expect to store this object for long periods of time.
 
-#### Client.update(cb)
-
-This function will update the client's information and call `cb(err)` when it has finished.
-
 #### Client.get_name(cb)
 
 This function will get the client's name and call `cb(err, name)` when it has finished.
